@@ -34,23 +34,26 @@
   .clock-face{display:flex;align-items:baseline;gap:clamp(5px,1vw,18px);margin-block:10px}
   #time{font-size:clamp(60px,min(11vw,19vh),205px);line-height:.9;letter-spacing:-.075em;font-weight:650;font-variant-numeric:tabular-nums}
   #seconds{font-size:clamp(19px,3vw,52px);font-variant-numeric:tabular-nums;color:var(--lime)}
+  #period{font-size:clamp(14px,1.7vw,32px);font-weight:650;letter-spacing:.07em;color:var(--lime)}
   .date-line{flex-wrap:wrap;gap:5px 16px;font-size:clamp(16px,1.6vw,29px);font-weight:600}
   #lunar-date{color:var(--lime)}
   #timezone{margin:5px 0 0;color:var(--muted);font-size:12px}
   .weather{grid-area:weather;display:flex;flex-direction:column}
   .section{margin:0;font-size:clamp(16px,1.45vw,25px);letter-spacing:.08em}
   .section small{font:600 10px system-ui,sans-serif;letter-spacing:.15em;color:var(--muted);margin-left:8px}
-  .city{color:var(--lime);overflow-wrap:anywhere}
+  .weather .section{font-size:clamp(18px,1.65vw,29px)}
+  .city{color:var(--lime);font-size:clamp(16px,1.3vw,24px);overflow-wrap:anywhere}
   .weather-now{gap:clamp(10px,1.5vw,24px);margin:clamp(9px,1.3vh,18px) 0}
   #weather-icon{color:var(--gold);width:clamp(36px,4.4vw,80px);height:clamp(36px,4.4vw,80px);stroke-width:1.15;flex:none}
-  #temperature{font-size:clamp(36px,4.7vw,80px);letter-spacing:-.075em;font-weight:650;line-height:1;white-space:nowrap}
-  .conditions{display:grid;gap:4px;font-size:clamp(13px,1.05vw,18px)}
+  #temperature{font-size:clamp(42px,5.4vw,92px);letter-spacing:-.075em;font-weight:650;line-height:1;white-space:nowrap}
+  .conditions{display:grid;gap:4px;font-size:clamp(15px,1.27vw,23px);line-height:1.25}
   .conditions span+span{color:var(--muted)}
   .forecast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
-  .forecast div{display:grid;justify-items:center;gap:3px;text-align:center;font-size:clamp(12px,1vw,17px);white-space:nowrap}
+  .forecast div{display:grid;min-width:0;justify-items:center;gap:3px;text-align:center;font-size:clamp(14px,1.18vw,20px);line-height:1.2}
   .forecast span:first-child,.forecast small{color:var(--muted)}
   .forecast .icon{color:var(--gold)}
   .status{color:var(--muted);font-size:11px;margin:7px 0 0;min-height:1.35em}
+  #weather-status{font-size:clamp(12px,1vw,16px)}
   .calendar{grid-area:calendar;display:flex;flex-direction:column}
   .weekday-row,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
   .weekday-row{margin:10px 0 4px;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.12em}
@@ -95,10 +98,9 @@
   #poem-full-text{margin:16px 0;white-space:pre-line;font-family:"KaiTi","Kaiti SC","STKaiti","SimSun",serif;font-size:clamp(21px,2.5vw,32px);line-height:1.55}
   .foot{flex-wrap:wrap;color:var(--muted);font-size:11px;letter-spacing:.1em}
   .foot a{color:inherit}
-  .encouragement{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 16px;padding:10px clamp(12px,2vw,30px);background:#242d21;border-color:#414d38}
-  .encouragement h2{margin:0;color:var(--lime);font-size:clamp(12px,1vw,17px);white-space:nowrap}
+  .encouragement{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px;padding:10px clamp(12px,2vw,30px);background:#242d21;border-color:#414d38}
   #encouragement-text{margin:0;color:var(--text);font-size:clamp(15px,1.4vw,24px);line-height:1.4}
-  #pause-encouragement{font-size:12px}
+  .encouragement .button{font-size:12px;white-space:nowrap}
   #notice{color:var(--gold);margin:0;font-size:13px}
   dialog{width:min(440px,calc(100% - 28px));border:1px solid #53624a;border-radius:16px;background:var(--panel);color:var(--text);padding:22px}
   dialog::backdrop{background:#0b100cce}
@@ -108,9 +110,9 @@
   dialog form button{flex:none}
   #search-results{display:grid;gap:5px;max-height:180px;overflow:auto}
   #search-results button{text-align:left}
-  @media(min-width:761px) and (max-height:800px){.shell{padding:14px 24px;gap:8px}.card{padding:12px 19px}.grid{gap:10px;grid-template-rows:minmax(215px,auto) minmax(250px,auto)}.brand-mark{width:34px;height:34px}#time{font-size:clamp(60px,min(11vw,17vh),145px)}.weather-now{margin:6px 0}.forecast{padding-top:6px}.weekday-row{margin-top:5px}.calendar .day{padding-block:1px}.encouragement{padding-block:6px}.culture{gap:5px}}
+  @media(min-width:761px) and (max-height:800px){.shell{padding:14px 24px;gap:8px}.card{padding:12px 19px}.grid{gap:10px;grid-template-rows:minmax(215px,auto) minmax(250px,auto)}.brand-mark{width:34px;height:34px}#time{font-size:clamp(60px,min(11vw,17vh),145px)}.weather{padding-block:9px}.weather-now{margin:3px 0}.conditions,.forecast div{gap:2px}.forecast{padding-top:4px}#weather-status{margin-top:4px}.weekday-row{margin-top:5px}.calendar .day{padding-block:1px}.encouragement{padding-block:6px}.culture{gap:5px}}
   @media(max-width:900px){.section small{display:none}}
-  @media(max-width:760px){.grid{grid-template-columns:1fr;grid-template-areas:"clock" "weather" "calendar" "culture";grid-template-rows:auto}.clock{min-height:230px}.calendar{min-height:294px}.weather,.culture{min-height:205px}#time{font-size:clamp(65px,16vw,132px)}.encouragement{grid-template-columns:1fr auto}.encouragement p{grid-column:1/-1;grid-row:2}}
+  @media(max-width:760px){.grid{grid-template-columns:1fr;grid-template-areas:"clock" "weather" "calendar" "culture";grid-template-rows:auto}.clock{min-height:230px}.calendar{min-height:294px}.weather,.culture{min-height:205px}#time{font-size:clamp(65px,16vw,132px)}.encouragement{grid-template-columns:1fr}.encouragement .controls{justify-self:end}}
   @media(max-width:380px){.button{padding-inline:7px}.shell{padding-inline:11px}.brand{gap:6px}.brand strong{font-size:16px}.calendar{padding-inline:8px}.day{padding-inline:1px}.day-main{gap:2px}.day-labels small{white-space:normal;text-align:center}}
 </style>
 </head>
@@ -147,7 +149,7 @@
         <path d="m0 330 196-24 113 15 149-38 112 20 113-28 137 25v40H0Z" fill="#1d2a20"/>
       </svg>
       <span class="eyebrow" id="greeting">LOCAL TIME</span>
-      <div class="clock-face"><time id="time">--:--</time><span id="seconds" aria-hidden="true">--</span></div>
+      <time class="clock-face" id="clock-time"><span id="time">--:--</span><span id="seconds" aria-hidden="true">--</span><span id="period" lang="en"></span></time>
       <div><div class="date-line"><span id="date"></span><span id="lunar-date"></span></div><p id="timezone"></p></div>
     </section>
     <section class="card weather" aria-labelledby="weather-heading">
@@ -188,10 +190,12 @@
       </footer>
     </article>
   </main>
-  <section class="card encouragement" aria-labelledby="encouragement-heading">
-    <h2 id="encouragement-heading">给孩子的成长寄语</h2>
+  <section class="card encouragement" aria-label="成长寄语">
     <p id="encouragement-text"></p>
-    <button class="button" id="pause-encouragement" type="button">暂停轮换</button>
+    <div class="controls">
+      <button class="button" id="next-encouragement" type="button">换一句 ↻</button>
+      <button class="button" id="pause-encouragement" type="button">暂停轮换</button>
+    </div>
   </section>
   <footer class="foot"><span>日子很平常，也值得被认真看见。</span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">天气数据 · Open-Meteo ↗</a></footer>
   <dialog id="settings" aria-labelledby="settings-title">
@@ -832,8 +836,8 @@
 <script>
   const byId = id => document.getElementById(id);
   const presets = [
-    ['北京',39.90,116.41],['上海',31.23,121.47],['广州',23.13,113.26],['深圳',22.54,114.06],
-    ['杭州',30.27,120.15],['成都',30.57,104.07],['武汉',30.59,114.30],['南京',32.06,118.80],
+    ['南京',32.06,118.80],['北京',39.90,116.41],['上海',31.23,121.47],['广州',23.13,113.26],['深圳',22.54,114.06],
+    ['杭州',30.27,120.15],['成都',30.57,104.07],['武汉',30.59,114.30],
     ['西安',34.34,108.94],['重庆',29.56,106.55],['香港',22.32,114.17],['台北',25.03,121.57],
     ['新加坡',1.29,103.85]
   ].map(([label, latitude, longitude]) => ({label, latitude, longitude}));
@@ -979,18 +983,29 @@
   ];
   let encouragementPaused = false;
   let shownEncouragement = -1;
+  let lastEncouragementSlot;
+  const encouragementSlot = now => Math.floor(now.getTime() / (5 * 60 * 1000));
+  function showEncouragement(index) {
+    const next = wrapIndex(index, encouragements.length);
+    if (next === shownEncouragement) return;
+    shownEncouragement = next;
+    byId('encouragement-text').textContent = encouragements[next];
+  }
   function renderEncouragement(now) {
     if (encouragementPaused) return;
-    const slot = Math.floor(now.getTime() / (5 * 60 * 1000));
-    const index = ((slot % encouragements.length) + encouragements.length) % encouragements.length;
-    if (index === shownEncouragement) return;
-    shownEncouragement = index;
-    byId('encouragement-text').textContent = encouragements[index];
+    const slot = encouragementSlot(now);
+    if (slot === lastEncouragementSlot) return;
+    showEncouragement(lastEncouragementSlot === undefined ? slot : shownEncouragement + slot - lastEncouragementSlot);
+    lastEncouragementSlot = slot;
   }
+  byId('next-encouragement').addEventListener('click', () => {
+    renderEncouragement(new Date());
+    showEncouragement(shownEncouragement + 1);
+  });
   byId('pause-encouragement').addEventListener('click', event => {
     encouragementPaused = !encouragementPaused;
     event.currentTarget.textContent = encouragementPaused ? '继续轮换' : '暂停轮换';
-    if (!encouragementPaused) renderEncouragement(new Date());
+    if (!encouragementPaused) lastEncouragementSlot = encouragementSlot(new Date());
   });
   const poems = JSON.parse(byId('poetry-data').textContent).map(([title, author, text, tags, form]) =>
     ({title, author, text, tags, form, search: `${title}\n${tags}\n${text}`}));
@@ -1257,10 +1272,12 @@
 
   function tick(now = new Date()) {
     const hour = now.getHours();
-    const hm = `${pad(hour)}:${pad(now.getMinutes())}`;
-    byId('time').textContent = hm;
-    byId('time').dateTime = hm;
-    byId('seconds').textContent = pad(now.getSeconds());
+    const minutes = pad(now.getMinutes());
+    const seconds = pad(now.getSeconds());
+    byId('time').textContent = `${pad(hour % 12 || 12)}:${minutes}`;
+    byId('clock-time').dateTime = `${pad(hour)}:${minutes}:${seconds}`;
+    byId('seconds').textContent = seconds;
+    byId('period').textContent = hour < 12 ? 'AM' : 'PM';
     byId('greeting').textContent = `${hour < 6 ? '夜深了' : hour < 12 ? '上午好' : hour < 18 ? '下午好' : '晚上好'}  /  LOCAL TIME`;
     renderEncouragement(now);
     const key = dayKey(now);
@@ -1275,6 +1292,7 @@
   }
 
   const storageKey = 'living-room-display-city-v1';
+  const defaultCity = presets[0];
   function validCity(value) {
     return value && typeof value.label === 'string' && value.label.trim() && Number.isFinite(value.latitude) &&
       Math.abs(value.latitude) <= 90 && Number.isFinite(value.longitude) && Math.abs(value.longitude) <= 180;
@@ -1286,14 +1304,14 @@
   function loadCity() {
     try {
       const saved = localStorage.getItem(storageKey);
-      if (saved === null) return presets[0];
+      if (saved === null) return defaultCity;
       const parsed = JSON.parse(saved);
       if (!validCity(parsed)) throw new Error('Invalid saved city');
       return parsed;
     } catch (error) {
       console.warn('Could not read saved city:', error);
-      notify('无法读取已保存的城市，暂时显示北京天气。');
-      return presets[0];
+      notify(`无法读取已保存的城市，暂时显示${defaultCity.label}天气。`);
+      return defaultCity;
     }
   }
   const weatherCodes = {
